@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPrime - Car Selling Website</title>
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      scroll-behavior: smooth;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    header {
+      background: #111;
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ff4d30;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff4d30;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 7rem 2rem;height: 92vh;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 6800px;
+      margin: auto;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h2 {
+      font-size: 60px;
+      margin-top: 130px;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero button {
+      background: #ff4d30;
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+
+    .hero button:hover {
+      background: #e13b24;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 4rem 5%;
+    }
+
+    h2.section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      position: relative;
+    }
+
+    h2.section-title::after {
+      content: '';
+      width: 60px;
+      height: 3px;
+      background: #ff4d30;
+      display: block;
+      margin: 0.5rem auto;
+    }
+
+    /* PRODUCT CARDS */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .car-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .car-info {
+      padding: 1rem;
+    }
+
+    .car-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .car-info p {
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .car-info button {
+      background: #ff4d30;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 0.8rem;
+      transition: background 0.3s ease;
+    }
+
+    .car-info button:hover {
+      background: #e13b24;
+    }
+
+    /* DISCOUNT SECTION */
+    .discounts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 1.5rem;
+    }
+
+    .discount-card {
+      background: linear-gradient(135deg, #ff4d30, #ff784f);
+      color: #fff;
+      flex: 1 1 300px;
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .discount-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #ddd;
+      padding: 3rem 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    footer h4 {
+      color: #fff;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    footer ul {
+      list-style: none;
+      line-height: 2;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #ff4d30;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #333;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    /* SCROLL TO TOP */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff4d30;
+      color: white;
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: none;
+      transition: background 0.3s ease, transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    #scrollTopBtn:hover {
+      background: #e13b24;
+      transform: translateY(-3px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 2rem; }
+      nav ul { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <h1>AutoPrime</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Find Your Dream Car Today</h2>
+      <p>Explore the latest models, exclusive discounts, and top-rated cars all in one place.</p>
+      <button>Shop Now</button>
+    </div>
+  </section>
+
+  <!-- POPULAR CARS -->
+  <section>
+    <h2 class="section-title">Popular Cars</h2>
+    <div class="car-grid">
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="car-info">
+          <h3>BMW M3</h3>
+          <p>₹75,00,000</p>
+          <button onclick="addToCart('BMW M3')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="car-info">
+          <h3>Audi R8</h3>
+          <p>₹1,30,00,000</p>
+          <button onclick="addToCart('Audi R8')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="car-info">
+          <h3>Mercedes AMG GT</h3>
+          <p>₹1,60,00,000</p>
+          <button onclick="addToCart('Mercedes AMG GT')">Add to Cart</button>
+        </div>
+      </div>
+      
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="car-info">
+          <h3>Tesla Model S</h3>
+          <p>₹90,00,000</p>
+          <button onclick="addToCart('Tesla Model S')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW CARS -->
+  <section>
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="car-grid">
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="car-info">
+          <h3>Tesla Model S</h3>
+          <p>₹90,00,000</p>
+          <button onclick="addToCart('Tesla Model S')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="car-info">
+          <h3>BMW M3</h3>
+          <p>₹75,00,000</p>
+          <button onclick="addToCart('BMW M3')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="car-info">
+          <h3>Audi R8</h3>
+          <p>₹1,30,00,000</p>
+          <button onclick="addToCart('Audi R8')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="car-info">
+          <h3>Mercedes AMG GT</h3>
+          <p>₹1,60,00,000</p>
+          <button onclick="addToCart('Mercedes AMG GT')">Add to Cart</button>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- DISCOUNT SECTION -->
+  <section>
+    <h2 class="section-title">Exclusive Discounts</h2>
+    <div class="discounts">
+      <div class="discount-card">
+        <h3>Get 10% Off</h3>
+        <p>On all electric vehicles this month!</p>
+      </div>
+      <div class="discount-card">
+        <h3>Special Offer</h3>
+        <p>₹1 Lakh off on selected BMW models.</p>
+      </div>
+      <div class="discount-card">
+        <h3>Festive Sale</h3>
+        <p>Avail up to ₹2 Lakh discount on premium SUVs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <h4>AutoPrime</h4>
+      <p>We bring you the best cars from around the world. Experience luxury, speed, and comfort with every ride.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Customer Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Warranty Info</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+  </footer>
+  
+
+  <!-- SCROLL TO TOP BUTTON -->
+  <button id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+  <script>
+    // Add to Cart
+    function addToCart(carName) {
+      alert(carName + " added to cart!");
+    }
+
+    // Scroll-to-top functionality
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        scrollTopBtn.style.display = "block";
+      } else {
+        scrollTopBtn.style.display = "none";
+      }
+    };
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
